@@ -1,0 +1,42 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "WinSCP-style core only, SSH/FTP code brought from BuffloExplorer v29 and packaged separately (Bufflo instruction 2026-12-23). Two panes My folder | Remote with Upload/Download between, connection bar (protocol/host/port/user/password, Connect/Test/Disconnect), bookmark chips + Import from BuffloExplorer (preview+confirm), filter/hidden/new folder/delete per pane, progress bar + cancel, log at bottom. Nothing connects automatically. Delete/overwrite preview+confirm (local delete to trash, remote delete warns no trash). Passwords only in the 0600 bookmark file (~/.local/share/omascp/bookmarks-{ssh,ftp}.json), never settings/logs/argv/zip. Pastel caramel folder+up/down arrows icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+      "features": [
+        "SSH (SFTP/SCP) and FTP connect from a button only - no auto-connect",
+        "Bookmarks (connect/edit/delete) + import from BuffloExplorer with preview",
+        "Two-pane file lists with folder navigation, filter, multi-select, double-click transfer",
+        "Parallel transfers 1-16 (default 8) with progress bar and cancel",
+        "Overwrite/delete preview + confirm; local delete moves to trash",
+        "New folder both sides, hidden-files toggle, log",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer"
+      ],
+      "github": "",
+      "id": "omascp",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v2",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-SCP. Bufflo order #6 (2026-12-23): bring SSH/FTP made in Explorer and package separately. Xubuntu 24.04 KDE X11 first, Arch KVM next. Runtime tools ssh/scp/sshpass/curl installed by --install-deps. Drag&drop/rename/remote edit/sync/FTPS excluded in v1. Core tests (9) + node pure-function tests + tauri-stub type check of ftp_ssh/bookmarks + headless capture/interaction (bookmark connect, overwrite preview) done in the build environment; Tauri full build not possible there (no gdk-3.0 dev libs), PC build/run and real server transfer not yet confirmed.",
+      "name": "OMA-SCP",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: Explorer v29 ftp_ssh.rs/bookmarks.rs brought over (FTP curl, SSH ssh/scp/sshpass, parallel many-job progress+cancel, 0600 bookmarks), standalone two-pane screen, bookmark import from Explorer, overwrite/delete preview+confirm, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-SCP (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omascp"
+    }
+  ]
+}

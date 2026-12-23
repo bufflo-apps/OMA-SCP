@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-SCP</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="menubar">
+    <div class="menu" data-menu="file"><button class="menu-btn" data-i18n="menuFile">File</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="edit"><button class="menu-btn" data-i18n="menuEdit">Edit</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="tools"><button class="menu-btn" data-i18n="menuTools">Tools</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="help"><button class="menu-btn" data-i18n="menuHelp">Help</button><div class="menu-pop hidden"></div></div>
+    <div class="spacer"></div>
+    <label class="bar-label"><span data-i18n="theme">Theme</span>
+      <select id="theme-sel" title="Theme"></select></label>
+    <button id="lang-btn" class="bar-btn" title="Language / 언어">한국어</button>
+  </nav>
+
+  <section id="connbar">
+    <select id="proto" title="Protocol">
+      <option value="ssh">SSH (SFTP/SCP)</option>
+      <option value="ftp">FTP</option>
+    </select>
+    <input id="host" data-i18n-ph="hostPh" placeholder="Host (192.168.0.10)" autocomplete="off">
+    <input id="port" type="number" value="22" title="Port">
+    <input id="user" data-i18n-ph="userPh" placeholder="User" autocomplete="off">
+    <input id="password" type="password" data-i18n-ph="pwPh" placeholder="Password (saved in bookmark)" autocomplete="off">
+    <button id="connect-btn" class="primary" data-i18n="connect">Connect</button>
+    <button id="test-btn" data-i18n="test">Test</button>
+    <button id="disconnect-btn" data-i18n="disconnect">Disconnect</button>
+    <button id="bm-save-btn" data-i18n="bmSave">★ Save bookmark</button>
+    <label class="bar-label"><span data-i18n="conc">Parallel</span>
+      <select id="conc"></select></label>
+  </section>
+
+  <section id="bmbar">
+    <span class="bm-title" data-i18n="bookmarks">★ Bookmarks</span>
+    <div id="bm-list"></div>
+    <button id="bm-import-btn" data-i18n="bmImport">Import from BuffloExplorer</button>
+  </section>
+
+  <main id="panes">
+    <section class="pane" id="local-pane">
+      <header>
+        <span class="pane-title" data-i18n="local">My folder</span>
+        <button id="local-home" title="Home">⌂</button>
+        <button id="local-up" title="Up">↑</button>
+        <button id="local-refresh" title="Refresh">↻</button>
+        <input id="local-path" autocomplete="off">
+        <button id="local-go" data-i18n="go">Go</button>
+      </header>
+      <div class="pane-tools">
+        <input id="local-filter" data-i18n-ph="filterPh" placeholder="Filter…">
+        <label><input type="checkbox" id="show-hidden"> <span data-i18n="hidden">Hidden</span></label>
+        <button id="local-mkdir" data-i18n="mkdir">New folder</button>
+        <button id="local-delete" class="danger" data-i18n="del">Delete</button>
+      </div>
+      <div class="list-head"><span></span><span data-i18n="name">Name</span><span data-i18n="size">Size</span><span data-i18n="modified">Modified</span></div>
+      <div class="file-list" id="local-list"></div>
+      <footer id="local-status"></footer>
+    </section>
+
+    <section id="transfer-col">
+      <button id="upload-btn" class="primary" data-i18n="upload">Upload →</button>
+      <button id="download-btn" class="primary" data-i18n="download">← Download</button>
+      <div id="progress-wrap" class="hidden">
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+        <div id="progress-text"></div>
+        <button id="cancel-btn" data-i18n="cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section class="pane" id="remote-pane">
+      <header>
+        <span class="pane-title" data-i18n="remote">Remote</span>
+        <button id="remote-home" title="Home">⌂</button>
+        <button id="remote-up" title="Up">↑</button>
+        <button id="remote-refresh" title="Refresh">↻</button>
+        <input id="remote-path" value="~" autocomplete="off">
+        <button id="remote-go" data-i18n="go">Go</button>
+      </header>
+      <div class="pane-tools">
+        <input id="remote-filter" data-i18n-ph="filterPh" placeholder="Filter…">
+        <span id="remote-state" class="muted"></span>
+        <button id="remote-mkdir" data-i18n="mkdir">New folder</button>
+        <button id="remote-delete" class="danger" data-i18n="del">Delete</button>
+      </div>
+      <div class="list-head"><span></span><span data-i18n="name">Name</span><span data-i18n="size">Size</span><span data-i18n="modified">Modified</span></div>
+      <div class="file-list" id="remote-list"></div>
+      <footer id="remote-status"></footer>
+    </section>
+  </main>
+
+  <pre id="log"></pre>
+  <div id="version">omascp-v2 · v0.2.0</div>
+</div>
+
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div id="modal-btns"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
