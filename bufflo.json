@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "WinSCP-style core only, SSH/FTP code brought from BuffloExplorer v29 and packaged separately (Bufflo instruction 2026-12-23). Two panes My folder | Remote with Upload/Download between, connection bar (protocol/host/port/user/password, Connect/Test/Disconnect), bookmark chips + Import from BuffloExplorer (preview+confirm), filter/hidden/new folder/delete per pane, progress bar + cancel, log at bottom. Nothing connects automatically. Delete/overwrite preview+confirm (local delete to trash, remote delete warns no trash). Passwords only in the 0600 bookmark file (~/.local/share/omascp/bookmarks-{ssh,ftp}.json), never settings/logs/argv/zip. Pastel caramel folder+up/down arrows icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-SCP",
